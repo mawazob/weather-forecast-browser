@@ -9,10 +9,16 @@
 <body>
 
     <h1>7 Days Weather Forecast</h1>
-    <label for="lat">Enter latitude:</label>
-    <input type="number" id="lat" placeholder="Enter latitude">
-    <label for="lon">Enter longitude:</label>
-    <input type="number" id="lon" placeholder="Enter longitude">
+
+    <div class="field">
+        <label for="lat">Enter latitude:</label>
+        <input type="number" id="lat" placeholder="from -90 to 90">
+    </div>
+    <div class="field">
+        <label for="lon">Enter longitude:</label>
+        <input type="number" id="lon" placeholder="from -180 to 180">
+    </div>
+
     <button id="button">Get Forecast</button>
 
     <div id="result">Enter a latitude and longitude and click "Get Forecast".</div>
