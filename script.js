@@ -44,7 +44,17 @@ async function loadWeather() {
         const daily = data.daily;
         const units = data.daily_units;
 
+        const localTime = new Date().toLocaleString("en-GB", {
+            timeZone: data.timezone,
+            dateStyle: "full",
+            timeStyle: "short",
+        });
+
         let html = `
+            <p class="summary">
+                Forecast for (${data.timezone})<br>
+                Local time: ${localTime}
+            </p>            
             <table>
                 <tr>
                     <th>Date</th>
