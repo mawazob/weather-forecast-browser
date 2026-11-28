@@ -8,7 +8,7 @@ A small browser tool that shows a 7-day weather forecast for any latitude and lo
 
 ## How to use it
 
-1. Open `index.html` in a browser.
+1. Open the [live tool](https://mawazob.github.io/weather-forecast-browser/) in a browser or double-click `index.html` in your project folder.
 2. Enter a latitude and a longitude (for example `1` and `38` for Kenya).
 3. Click **Get Forecast** or press Enter.
 
