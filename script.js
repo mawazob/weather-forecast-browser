@@ -13,17 +13,44 @@ async function getCoordinates(cityName) {
     };
 
     const queryString = new URLSearchParams(params).toString();
-    const response = await fetch(`${url}?${queryString}`);
+
+    let response;
+    try {
+        response = await fetch(`${url}?${queryString}`);
+    } catch {
+        throw new Error("Could not reach the location service. Check your internet connection.");
+    }
+
+    if (!response.ok) {
+        throw new Error(`Location search failed (status ${response.status}).`);
+    }
+
     const data = await response.json();
-    return data;
+
+    if (!data.results || data.results.length === 0) {
+        throw new Error(`No city found called "${cityName}". Check the spelling and try again.`);
+    }
+
+    return data.results[0];
 }
 
 async function loadWeather() {
-
     const cityName = cityInput.value.trim();
-    const geoData = await getCoordinates(cityName);
-    console.log(geoData);
-    return;
+
+    if (cityName === "") {
+        result.textContent = "Please enter a city name.";
+        return;
+    }
+
+    try {
+        const place = await getCoordinates(cityName);
+        console.log(place);
+        result.textContent = `Found: ${place.name}, ${place.country}`;
+        return;
+    } catch (error) {
+        result.textContent = error.message;
+        return;
+    }
 
     const url = "https://api.open-meteo.com/v1/forecast";
     const params = {
