@@ -91,15 +91,33 @@ async function getForecast(place) {
 }
 
 async function getCountry(countryCode) {
+    if (!countryCode) {
+        throw new Error("No country code for this place.");
+    }
+
     const url = `https://countries.dev/alpha/${countryCode}`;
     const params = {
         fields: "name,capital,population,languages,currencies,flags,flag",
     };
 
     const queryString = new URLSearchParams(params).toString();
-    const response = await fetch(`${url}?${queryString}`);
-    const data = await response.json();
-    return data;
+
+    let response;
+    try {
+        response = await fetch(`${url}?${queryString}`);
+    } catch {
+        throw new Error("Could not reach the country service.");
+    }
+
+    if (response.status === 404) {
+        throw new Error("No country information found for this code.");
+    }
+
+    if (!response.ok) {
+        throw new Error(`Country lookup failed (status ${response.status}).`);
+    }
+
+    return await response.json();
 }
 
 function renderForecast(place, data) {
