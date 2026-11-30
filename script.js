@@ -42,11 +42,11 @@ async function loadWeather() {
         return;
     }
 
+    result.textContent = "Loading...";
+
+    let place;
     try {
-        const place = await getCoordinates(cityName);
-        console.log(place);
-        result.textContent = `Found: ${place.name}, ${place.country}`;
-        return;
+        place = await getCoordinates(cityName);
     } catch (error) {
         result.textContent = error.message;
         return;
@@ -54,16 +54,14 @@ async function loadWeather() {
 
     const url = "https://api.open-meteo.com/v1/forecast";
     const params = {
-        latitude: latitude,
-        longitude: longitude,
+        latitude: place.latitude,
+        longitude: place.longitude,
         daily: "temperature_2m_max,temperature_2m_min,sunrise,sunset,rain_sum,showers_sum",
         timezone: "auto",
         forecast_days: 7,
     };
 
     const queryString = new URLSearchParams(params).toString();
-
-    result.textContent = "Loading...";
 
     try {
         const response = await fetch(`${url}?${queryString}`);
