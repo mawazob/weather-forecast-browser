@@ -54,6 +54,61 @@ async function getForecast(place) {
     return await response.json();
 }
 
+function renderForecast(place, data) {
+    const daily = data.daily;
+    const units = data.daily_units;
+
+    const localTime = new Date().toLocaleString("en-GB", {
+        timeZone: data.timezone,
+        dateStyle: "full",
+        timeStyle: "short",
+    });
+
+    const placeName = [place.name, place.admin1, place.country].filter(Boolean).join(", ");
+    let html = `
+        <p class="summary">
+            Forecast for ${placeName}<br>
+            Local time: ${localTime}
+        </p>            
+        <table>
+            <tr>
+                <th>Date</th>
+                <th>Min</th>
+                <th>Max</th>
+                <th>Sunrise</th>
+                <th>Sunset</th>
+                <th>Rain</th>
+                <th>Showers</th>
+            </tr>
+    `;
+
+    for (let i = 0; i < daily.time.length; i++) {
+        const day = daily.time[i];
+        const tMin = daily.temperature_2m_min[i];
+        const tMax = daily.temperature_2m_max[i];
+        const sunrise = daily.sunrise[i].split("T")[1];
+        const sunset = daily.sunset[i].split("T")[1];
+        const rain = daily.rain_sum[i];
+        const showers = daily.showers_sum[i];
+
+        html += `
+            <tr>
+                <td>${day}</td>
+                <td>${tMin}${units.temperature_2m_min}</td>
+                <td>${tMax}${units.temperature_2m_max}</td>
+                <td>${sunrise}</td>
+                <td>${sunset}</td>
+                <td>${rain}${units.rain_sum}</td>
+                <td>${showers}${units.showers_sum}</td>
+            </tr>
+        `;
+    }
+
+    html += `</table>`;
+    result.innerHTML = html;
+
+}
+
 async function loadWeather() {
     const cityName = cityInput.value.trim();
 
@@ -73,60 +128,8 @@ async function loadWeather() {
     }
 
     try {
-
         const data = await getForecast(place);
-        const daily = data.daily;
-        const units = data.daily_units;
-
-        const localTime = new Date().toLocaleString("en-GB", {
-            timeZone: data.timezone,
-            dateStyle: "full",
-            timeStyle: "short",
-        });
-
-        const placeName = [place.name, place.admin1, place.country].filter(Boolean).join(", ");
-        let html = `
-            <p class="summary">
-                Forecast for ${placeName}<br>
-                Local time: ${localTime}
-            </p>            
-            <table>
-                <tr>
-                    <th>Date</th>
-                    <th>Min</th>
-                    <th>Max</th>
-                    <th>Sunrise</th>
-                    <th>Sunset</th>
-                    <th>Rain</th>
-                    <th>Showers</th>
-                </tr>
-        `;
-
-        for (let i = 0; i < daily.time.length; i++) {
-            const day = daily.time[i];
-            const tMin = daily.temperature_2m_min[i];
-            const tMax = daily.temperature_2m_max[i];
-            const sunrise = daily.sunrise[i].split("T")[1];
-            const sunset = daily.sunset[i].split("T")[1];
-            const rain = daily.rain_sum[i];
-            const showers = daily.showers_sum[i];
-
-            html += `
-                <tr>
-                    <td>${day}</td>
-                    <td>${tMin}${units.temperature_2m_min}</td>
-                    <td>${tMax}${units.temperature_2m_max}</td>
-                    <td>${sunrise}</td>
-                    <td>${sunset}</td>
-                    <td>${rain}${units.rain_sum}</td>
-                    <td>${showers}${units.showers_sum}</td>
-                </tr>
-            `;
-        }
-
-        html += `</table>`;
-        result.innerHTML = html;
-
+        renderForecast(place, data);
     } catch (error) {
         result.textContent = `Could not fetch weather data: ${error.message}`;
     }
