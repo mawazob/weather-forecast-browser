@@ -70,7 +70,10 @@ function renderForecast(place, data) {
         <p class="summary">
             Forecast for ${placeName}<br>
             Local time: ${localTime}
-        </p>            
+        </p>    
+        
+        ${buildCurrentCard(data)}
+               
         <table>
             <tr>
                 <th>Date</th>
@@ -108,6 +111,20 @@ function renderForecast(place, data) {
     html += `</table>`;
     result.innerHTML = html;
 
+}
+
+function buildCurrentCard(data) {
+    const current = data.current;
+    const units = data.current_units;
+
+    return `
+        <div class="current">
+            <p class="current-temp">${current.temperature_2m}${units.temperature_2m}</p>
+            <p>Feels like ${current.apparent_temperature}${units.apparent_temperature}</p>
+            <p>Humidity: ${current.relative_humidity_2m}${units.relative_humidity_2m}</p>
+            <p>Wind: ${current.wind_speed_10m} ${units.wind_speed_10m}</p>
+        </div>
+    `;
 }
 
 async function loadWeather() {
