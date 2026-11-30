@@ -80,9 +80,10 @@ async function loadWeather() {
             timeStyle: "short",
         });
 
+        const placeName = [place.name, place.admin1, place.country].filter(Boolean).join(", ");
         let html = `
             <p class="summary">
-                Forecast for (${data.timezone})<br>
+                Forecast for ${placeName}<br>
                 Local time: ${localTime}
             </p>            
             <table>
