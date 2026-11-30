@@ -230,12 +230,26 @@ async function loadWeather() {
         return;
     }
 
-    try {
-        const data = await getForecast(place);
-        result.innerHTML = buildForecastHtml(place, data);
-    } catch (error) {
-        result.textContent = `Could not fetch weather data: ${error.message}`;
+    const [forecastResult, countryResult] = await Promise.allSettled([
+        getForecast(place),
+        getCountry(place.country_code),
+    ]);
+
+    let html = "";
+
+    if (forecastResult.status === "fulfilled") {
+        html += buildForecastHtml(place, forecastResult.value);
+    } else {
+        html += `<p class="error">Could not fetch weather data: ${forecastResult.reason.message}</p>`;
     }
+
+    if (countryResult.status === "fulfilled") {
+        html += buildCountryCard(countryResult.value);
+    } else {
+        html += `<p class="error">Could not load country info: ${countryResult.reason.message}</p>`;
+    }
+
+    result.innerHTML = html;
 }
     
 button.addEventListener("click", loadWeather);

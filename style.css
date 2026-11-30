@@ -19,3 +19,4 @@ label { display: block; margin-bottom: 4px; font-weight: bold; }
 .country h2 { margin: 8px 0; color: #1F4E79; font-size: 22px; }
 .country p { margin: 4px 0; }
 .country-flag { width: 96px; border: 1px solid #d0dff0; }
+.error { text-align: center; color: #b00020; margin: 12px 0; }
