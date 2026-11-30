@@ -90,6 +90,18 @@ async function getForecast(place) {
     return await response.json();
 }
 
+async function getCountry(countryCode) {
+    const url = `https://countries.dev/alpha/${countryCode}`;
+    const params = {
+        fields: "name,capital,population,languages,currencies,flags,flag",
+    };
+
+    const queryString = new URLSearchParams(params).toString();
+    const response = await fetch(`${url}?${queryString}`);
+    const data = await response.json();
+    return data;
+}
+
 function renderForecast(place, data) {
     const daily = data.daily;
     const units = data.daily_units;
