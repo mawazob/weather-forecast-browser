@@ -1,24 +1,29 @@
 
 const result = document.querySelector('#result');
 const button = document.querySelector('button');
-const lat = document.querySelector('#lat');
-const lon = document.querySelector('#lon');
+const cityInput = document.querySelector('#city');
+
+async function getCoordinates(cityName) {
+    const url = "https://geocoding-api.open-meteo.com/v1/search";
+    const params = {
+        name: cityName,
+        count: 1,
+        language: "en",
+        format: "json",
+    };
+
+    const queryString = new URLSearchParams(params).toString();
+    const response = await fetch(`${url}?${queryString}`);
+    const data = await response.json();
+    return data;
+}
 
 async function loadWeather() {
 
-    if (lat.value === "" || lon.value === "") {
-        result.textContent = "Please enter both a latitude and longitude.";
-        return;
-    }
-
-    const latitude = Number(lat.value);
-    const longitude = Number(lon.value);
-
-    if (latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) {
-        result.textContent = `Latitude must range from -90 to 90, and longitude must range from -180 to 180.\n 
-        Your values: ${latitude} | ${longitude}.`;
-        return;
-    }
+    const cityName = cityInput.value.trim();
+    const geoData = await getCoordinates(cityName);
+    console.log(geoData);
+    return;
 
     const url = "https://api.open-meteo.com/v1/forecast";
     const params = {
@@ -105,6 +110,6 @@ function handleEnter(event) {
     }
 }
 
-lat.addEventListener("keydown", handleEnter);
-lon.addEventListener("keydown", handleEnter);
+cityInput.addEventListener("keydown", handleEnter);
+    
 
