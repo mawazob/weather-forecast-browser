@@ -120,7 +120,7 @@ async function getCountry(countryCode) {
     return await response.json();
 }
 
-function renderForecast(place, data) {
+function buildForecastHtml(place, data) {
     const daily = data.daily;
     const units = data.daily_units;
 
@@ -177,7 +177,7 @@ function renderForecast(place, data) {
     }
 
     html += `</table>`;
-    result.innerHTML = html;
+    return html;
 
 }
 
@@ -232,7 +232,7 @@ async function loadWeather() {
 
     try {
         const data = await getForecast(place);
-        renderForecast(place, data);
+        result.innerHTML = buildForecastHtml(place, data);
     } catch (error) {
         result.textContent = `Could not fetch weather data: ${error.message}`;
     }
