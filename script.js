@@ -77,7 +77,7 @@ async function getForecast(place) {
         current: "temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code",
         daily: "temperature_2m_max,temperature_2m_min,sunrise,sunset,rain_sum,showers_sum",
         timezone: "auto",
-        forecast_days: 7,
+        forecast_days: 3,
     };
 
     const queryString = new URLSearchParams(params).toString();
