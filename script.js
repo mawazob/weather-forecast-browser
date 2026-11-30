@@ -39,6 +39,7 @@ async function getForecast(place) {
     const params = {
         latitude: place.latitude,
         longitude: place.longitude,
+        current: "temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m",
         daily: "temperature_2m_max,temperature_2m_min,sunrise,sunset,rain_sum,showers_sum",
         timezone: "auto",
         forecast_days: 7,
