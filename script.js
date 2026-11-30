@@ -34,6 +34,26 @@ async function getCoordinates(cityName) {
     return data.results[0];
 }
 
+async function getForecast(place) {
+    const url = "https://api.open-meteo.com/v1/forecast";
+    const params = {
+        latitude: place.latitude,
+        longitude: place.longitude,
+        daily: "temperature_2m_max,temperature_2m_min,sunrise,sunset,rain_sum,showers_sum",
+        timezone: "auto",
+        forecast_days: 7,
+    };
+
+    const queryString = new URLSearchParams(params).toString();
+    const response = await fetch(`${url}?${queryString}`);
+
+    if (!response.ok) {
+        throw new Error(`Server replied with status ${response.status}`);
+    }
+
+    return await response.json();
+}
+
 async function loadWeather() {
     const cityName = cityInput.value.trim();
 
@@ -52,25 +72,9 @@ async function loadWeather() {
         return;
     }
 
-    const url = "https://api.open-meteo.com/v1/forecast";
-    const params = {
-        latitude: place.latitude,
-        longitude: place.longitude,
-        daily: "temperature_2m_max,temperature_2m_min,sunrise,sunset,rain_sum,showers_sum",
-        timezone: "auto",
-        forecast_days: 7,
-    };
-
-    const queryString = new URLSearchParams(params).toString();
-
     try {
-        const response = await fetch(`${url}?${queryString}`);
 
-        if (!response.ok) {
-            throw new Error(`Server replied with status ${response.status}`);
-        }
-
-        const data = await response.json();
+        const data = await getForecast(place);
         const daily = data.daily;
         const units = data.daily_units;
 
