@@ -74,7 +74,7 @@ async function getForecast(place) {
     const params = {
         latitude: place.latitude,
         longitude: place.longitude,
-        current: "temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m",
+        current: "temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code",
         daily: "temperature_2m_max,temperature_2m_min,sunrise,sunset,rain_sum,showers_sum",
         timezone: "auto",
         forecast_days: 7,
@@ -155,6 +155,7 @@ function buildCurrentCard(data) {
     return `
         <div class="current">
             <p class="current-temp">${current.temperature_2m}${units.temperature_2m}</p>
+            <p class="current-desc">${describeWeather(current.weather_code)}</p>
             <p>Feels like ${current.apparent_temperature}${units.apparent_temperature}</p>
             <p>Humidity: ${current.relative_humidity_2m}${units.relative_humidity_2m}</p>
             <p>Wind: ${current.wind_speed_10m} ${units.wind_speed_10m}</p>
