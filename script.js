@@ -178,6 +178,22 @@ function buildCurrentCard(data) {
     `;
 }
 
+function buildCountryCard(country) {
+    const languages = country.languages.map(lang => lang.name).join(", ");
+    const currencies = country.currencies.map(cur => `${cur.name} (${cur.code})`).join(", ");
+
+    return `
+        <div class="country">
+            <img class="country-flag" src="${country.flags.svg}" alt="Flag of ${country.name}">
+            <h2>${country.name}</h2>
+            <p>Capital: ${country.capital || "N/A"}</p>
+            <p>Population: ${country.population.toLocaleString("en-US")}</p>
+            <p>Languages: ${languages || "N/A"}</p>
+            <p>Currency: ${currencies || "N/A"}</p>
+        </div>
+    `;
+}
+
 async function loadWeather() {
     const cityName = cityInput.value.trim();
 
