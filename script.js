@@ -149,8 +149,8 @@ function buildForecastHtml(place, data) {
     const placeName = [place.name, place.admin1, place.country].filter(Boolean).join(", ");
     let html = `
         <p class="summary">
-            Forecast for ${placeName}<br>
-            Local time: ${localTime}
+            <strong>City / Place</strong>: ${placeName}<br>
+            <strong>Local date & time</strong>: ${localTime}
         </p>    
 
         ${buildCurrentCard(data)}
