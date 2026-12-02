@@ -3,6 +3,8 @@ const result = document.querySelector('#result');
 const button = document.querySelector('button');
 const cityInput = document.querySelector('#city');
 
+const defaultButtonText = button.textContent;
+
 const WEATHER_DESCRIPTIONS = {
     0: "Clear sky",
     1: "Mainly clear",
@@ -246,7 +248,16 @@ async function showWeatherFor(cityName) {
     result.innerHTML = html;
 }
 
+function setBusy(isBusy) {
+    button.disabled = isBusy;
+    button.textContent = isBusy ? "Loading..." : defaultButtonText;
+}
+
 async function loadWeather() {
+    if (button.disabled) {
+        return;
+    }
+
     const cityName = cityInput.value.trim();
 
     if (cityName === "") {
@@ -254,7 +265,12 @@ async function loadWeather() {
         return;
     }
 
-    await showWeatherFor(cityName);
+    setBusy(true);
+    try {
+        await showWeatherFor(cityName);
+    } finally {
+        setBusy(false);
+    }
 }
     
 button.addEventListener("click", loadWeather);
