@@ -154,7 +154,8 @@ function buildForecastHtml(place, data) {
         </p>    
 
         ${buildCurrentCard(data)}
-               
+        
+        <div class="table-wrap">
         <table>
             <tr>
                 <th>Date</th>
@@ -192,7 +193,7 @@ function buildForecastHtml(place, data) {
         `;
     }
 
-    html += `</table>`;
+    html += `</table></div>`;
     return html;
 
 }
