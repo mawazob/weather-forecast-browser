@@ -131,6 +131,11 @@ function formatDay(isoDate) {
     });
 }
 
+function round(value, decimals = 0) {
+    const factor = 10 ** decimals;
+    return Math.round(value * factor) / factor;
+}
+
 function buildForecastHtml(place, data) {
     const daily = data.daily;
     const units = data.daily_units;
@@ -166,12 +171,12 @@ function buildForecastHtml(place, data) {
     for (let i = 0; i < daily.time.length; i++) {
         const day = daily.time[i];
         const conditions = describeWeather(daily.weather_code[i]);
-        const tMin = daily.temperature_2m_min[i];
-        const tMax = daily.temperature_2m_max[i];
+        const tMin = round(daily.temperature_2m_min[i]);
+        const tMax = round(daily.temperature_2m_max[i]);
         const sunrise = daily.sunrise[i].split("T")[1];
         const sunset = daily.sunset[i].split("T")[1];
-        const rain = daily.rain_sum[i];
-        const showers = daily.showers_sum[i];
+        const rain = round(daily.rain_sum[i], 1);
+        const showers = round(daily.showers_sum[i], 1);
 
         html += `
             <tr>
@@ -198,11 +203,11 @@ function buildCurrentCard(data) {
 
     return `
         <div class="current">
-            <p class="current-temp">${current.temperature_2m}${units.temperature_2m}</p>
+            <p class="current-temp">${round(current.temperature_2m)}${units.temperature_2m}</p>
             <p class="current-desc">${describeWeather(current.weather_code)}</p>
-            <p>Feels like ${current.apparent_temperature}${units.apparent_temperature}</p>
+            <p>Feels like ${round(current.apparent_temperature)}${units.apparent_temperature}</p>
             <p>Humidity: ${current.relative_humidity_2m}${units.relative_humidity_2m}</p>
-            <p>Wind: ${current.wind_speed_10m} ${units.wind_speed_10m}</p>
+            <p>Wind: ${round(current.wind_speed_10m)} ${units.wind_speed_10m}</p>
         </div>
     `;
 }
