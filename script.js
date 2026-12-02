@@ -122,11 +122,20 @@ async function getCountry(countryCode) {
     return await response.json();
 }
 
+function formatDay(isoDate) {
+    return new Date(isoDate).toLocaleDateString("en-US", {
+        weekday: "short",
+        month: "short",
+        day: "numeric",
+        timeZone: "UTC",
+    });
+}
+
 function buildForecastHtml(place, data) {
     const daily = data.daily;
     const units = data.daily_units;
 
-    const localTime = new Date().toLocaleString("en-GB", {
+    const localTime = new Date().toLocaleString("en-US", {
         timeZone: data.timezone,
         dateStyle: "full",
         timeStyle: "short",
@@ -166,7 +175,7 @@ function buildForecastHtml(place, data) {
 
         html += `
             <tr>
-                <td>${day}</td>
+                <td>${formatDay(day)}</td>
                 <td>${conditions}</td>
                 <td>${tMin}${units.temperature_2m_min}</td>
                 <td>${tMax}${units.temperature_2m_max}</td>
