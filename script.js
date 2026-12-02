@@ -212,13 +212,7 @@ function buildCountryCard(country) {
     `;
 }
 
-async function loadWeather() {
-    const cityName = cityInput.value.trim();
-
-    if (cityName === "") {
-        result.textContent = "Please enter a city name.";
-        return;
-    }
+async function showWeatherFor(cityName) {
 
     result.textContent = "Loading...";
 
@@ -250,6 +244,17 @@ async function loadWeather() {
     }
 
     result.innerHTML = html;
+}
+
+async function loadWeather() {
+    const cityName = cityInput.value.trim();
+
+    if (cityName === "") {
+        result.textContent = "Please enter a city name.";
+        return;
+    }
+
+    await showWeatherFor(cityName);
 }
     
 button.addEventListener("click", loadWeather);
